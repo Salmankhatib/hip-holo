@@ -4,7 +4,7 @@ import { LandingComponent } from "./landing/landing.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterModule,LandingComponent],
+  imports: [RouterModule,],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

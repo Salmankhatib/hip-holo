@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login-form',
@@ -14,8 +14,9 @@ import { RouterModule } from '@angular/router';
 export class LoginFormComponent implements OnInit {
   LoginForm!: FormGroup;
   submitted = false;
+  errorMessage = '';
 
-  constructor(private fb: FormBuilder, public auth: AuthService) {}
+  constructor(private fb: FormBuilder, public auth: AuthService, private router: Router) {}
 
   ngOnInit(): void {
     this.LoginForm = this.fb.group({
@@ -28,7 +29,17 @@ export class LoginFormComponent implements OnInit {
     this.submitted = true;
     if (this.LoginForm.valid) {
       const { email, password } = this.LoginForm.value;
-      this.auth.login(email, password);
+
+      
+      const success = this.auth.login(email, password);
+
+      if (success) {
+        
+        this.router.navigate(['/agenda']);
+      } else {
+        
+        this.errorMessage = 'Incorect credentials, ps: find them in the code';
+      }
     }
   }
 }
