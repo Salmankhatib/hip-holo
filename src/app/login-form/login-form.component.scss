@@ -1,0 +1,78 @@
+.login-hero {
+  height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Urbanist', sans-serif;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.login-hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.login-hero form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-hero label {
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+/* Inputs sombres */
+.login-hero input {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  outline: none;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #111;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.login-hero input:focus {
+  border: 2px solid #fff;
+  background-color: #222;
+}
+
+/* Bouton identique au CTA de la landing */
+.login-hero button {
+  padding: 15px 40px;
+  border-radius: 30px;
+  background-color: #fff;
+  color: #000;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.login-hero button:hover {
+  transform: scale(1.05);
+}
+
+.login-hero button:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+.login-hero p {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-style: italic;
+}

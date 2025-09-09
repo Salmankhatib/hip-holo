@@ -1,0 +1,16 @@
+<div class="agenda-hero">
+  <h2>My events</h2>
+
+  <div class="agenda-list" *ngIf="bookedEvents && bookedEvents.length > 0; else noBooking">
+    <div *ngFor="let event of bookedEvents" class="agenda-card">
+      <h3>{{ event.name }}</h3>
+      <p>{{ event.date }} - {{ event.time }}</p>
+      <p>Booked seats: <strong>{{ event.seats }}</strong></p>
+      <span *ngIf="isPopular(event.id)" class="badge">Trending</span>
+    </div>
+  </div>
+
+  <ng-template #noBooking>
+    <p class="no-events">No events booked yet, pleas log in</p>
+  </ng-template>
+</div>

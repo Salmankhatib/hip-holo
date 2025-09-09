@@ -1,0 +1,171 @@
+
+.landing-hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Urbanist', sans-serif;
+  text-align: center;
+  padding: 0 20px;
+
+  .landing-hero::before {
+  content: '';
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: radial-gradient(circle, #0ff, transparent 60%);
+  animation: hologram 3s infinite alternate;
+  z-index:0;
+}
+
+@keyframes hologram {
+  0% { transform: translate(0,0) scale(1); opacity:0.3; }
+  50% { transform: translate(20px,-10px) scale(1.05); opacity:0.5; }
+  100% { transform: translate(-10px,10px) scale(0.95); opacity:0.3; }
+}
+
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+     color: #fff;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+  }
+
+  .cta {
+    padding: 15px 40px;
+    border-radius: 30px;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.95);
+      transition: transform 0.1s;
+    }
+  }
+}
+
+
+.concerts-section {
+  background-color: #111;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+
+  .concert-card {
+    position: relative;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: #fff;
+
+    .concert-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) brightness(0.5);
+      transition: transform 0.2s ease-out;
+    }
+
+    .concert-info {
+      position: relative;
+      padding: 20px;
+      max-width: 50%;
+      z-index: 2;
+      transition: transform 0.2s ease-out;
+
+      &.left { text-align: left; }
+      &.right { text-align: right; margin-left: auto; }
+
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .description {
+        margin: 05px 0;
+        font-style: italic;
+      }
+
+      button {
+        padding: 10px 25px;
+        border-radius: 20px;
+        border: none;
+        background-color: #fff;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        &:hover {
+          transform: scale(1.05);
+        }
+
+        &:active {
+          transform: scale(0.95);
+          transition: transform 0.1s;
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 5px 10px;
+        background-color: #ff0;
+        color: #000;
+        font-weight: bold;
+        border-radius: 10px;
+      }
+    }
+  }
+}
+.highlight-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.highlight-hover:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 15px 3px #fff;
+}
+
+
+
+@media (max-width: 768px) {
+  .concert-card {
+    flex-direction: column;
+    height: auto;
+
+    .concert-info {
+      max-width: 100%;
+      text-align: center !important;
+    }
+  }
+
+  .landing-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .landing-hero p {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,20 @@
+
+<div class="landing-hero">
+  <h1>Welcome to the Hip-Holo Event</h1>
+  <p>A holographic experience with legendary artists</p>
+  <button class="cta" routerLink="/book">Book Now</button>
+</div>
+
+<section class="concerts-section">
+  <div class="concert-card highlight-hover" *ngFor="let artist of ListArtists; let i = index" appHighlightOnHover>
+    <div class="concert-bg" [ngStyle]="{'background-image': 'url(' + artist.poster + ')'}"></div>
+    <div class="concert-info" [ngClass]="i % 2 === 0 ? 'left' : 'right'">
+      <h2>{{ artist.name }}</h2>
+      <p><strong>Date:</strong> {{ artist.date }}</p>
+      <p><strong>Time:</strong> {{ artist.time }}</p>
+      <p class="description">{{ getArtistDescription(artist.name) }}</p>
+      <button routerLink="/book">Get Tickets</button>
+      <span *ngIf="bookingService.getSeats(artist.id.toString()) > 5" class="badge">Trending</span>
+    </div>  
+  </div>
+</section>

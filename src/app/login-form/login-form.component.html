@@ -1,0 +1,18 @@
+<div class="login-hero">
+  <h1>Sign In</h1>
+
+  <form [formGroup]="LoginForm" (ngSubmit)="onSubmit()">
+    <label for="email">Enter your email :</label>
+    <input id="email" type="email" formControlName="email">
+
+    <label for="password">Enter your password :</label>
+    <input id="password" type="password" formControlName="password">
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div *ngIf="submitted">
+    <p *ngIf="auth.isLoggedIn()">Welcome!</p>
+    <p *ngIf="!auth.isLoggedIn()">Incorrect credentials. (PS: credentials are in the code)</p>
+  </div>
+</div>
